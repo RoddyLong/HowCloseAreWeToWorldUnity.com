@@ -609,23 +609,22 @@ function serveStaticFile(request, response, fileName, contentType) {
   });
 }
 
-// Initialize pool on startup
-updateGlobalPool().then(() => {
-  // Update pool every 2 minutes (more frequent for deep archive)
-  setInterval(updateGlobalPool, 2 * 60 * 1000);
+// Initialize pool on startup in the BACKGROUND so the server can accept
+// connections and serve an empty pool immediately. This makes the first
+// page load instant instead of hanging on the RSS fetch.
+setInterval(updateGlobalPool, 2 * 60 * 1000);
+setInterval(fetchLiveBreakingNews, LIVE_FETCH_INTERVAL_MS);
 
-  // Fetch live breaking news every 30 seconds
-  setInterval(fetchLiveBreakingNews, LIVE_FETCH_INTERVAL_MS);
+server.listen(PORT, HOST, () => {
+  console.log(`World Unity dashboard running at http://${HOST}:${PORT}`);
+  console.log(`Reliable public RSS pipeline active`);
+  console.log(`Global events pool: ${globalEventsPool.length} unique items`);
+  console.log(`Live breaking news cycle: ${LIVE_FETCH_INTERVAL_MS}ms`);
+});
 
-  server.listen(PORT, HOST, () => {
-    console.log(`World Unity dashboard running at http://${HOST}:${PORT}`);
-    console.log(`Reliable public RSS pipeline active`);
-    console.log(`Global events pool: ${globalEventsPool.length} unique items`);
-    console.log(`Live breaking news cycle: ${LIVE_FETCH_INTERVAL_MS}ms`);
-  });
-}).catch(error => {
+// Kick off the initial pool fetch in the background (non-blocking)
+updateGlobalPool().catch(error => {
   console.error(`Failed to initialize pool: ${error.message}`);
-  process.exitCode = 1;
 });
 
 server.on("error", (error) => {
