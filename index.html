@@ -21,6 +21,23 @@
       gtag('js', new Date());
       gtag('config', 'G-7EP42HS4NY');
     </script>
+
+    <!-- Vercel Web Analytics (static site injection) -->
+    <!-- Equivalent to @vercel/analytics inject() for non-React/Next.js sites -->
+    <script>
+      // Queue function so events/pageviews sent before the script loads are not lost.
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+      window.vam = "production";
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script>
+      // Expose a track() helper for custom events (mirrors @vercel/analytics track).
+      window.track = window.track || function (name, properties) {
+        window.va && window.va("event", { name, data: properties });
+      };
+    </script>
   </head>
   <body>
     <div class="globe-backdrop" aria-hidden="true">
