@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap to Claim Your Daily Reward</title>
+<style>
+:root{--navy:#0f172a;--purple:#4c1d95;--gold:#fbbf24;--emerald:#10b981;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(circle at 30% 20%,#1e1b4b,#0f172a 70%);padding:16px;overflow:hidden}
+.wrap{width:100%;max-width:440px}
+.ticker{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;margin-bottom:12px;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulseDot 1s infinite;box-shadow:0 0 8px #22c55e}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.6}}
+.card{background:linear-gradient(160deg,#1e1b4b,#0f172a);border:1px solid rgba(251,191,36,.3);border-radius:28px;padding:26px 20px;box-shadow:0 0 40px rgba(251,191,36,.25),0 20px 60px rgba(0,0,0,.5);text-align:center;position:relative;overflow:hidden}
+.badge{display:inline-block;background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#1f2937;padding:8px 16px;border-radius:999px;font-weight:900;font-size:13px;margin-bottom:12px;box-shadow:0 4px 14px rgba(251,191,36,.5)}
+h1{font-size:24px;margin:0 0 6px;font-weight:900}
+.sub{color:#cbd5e1;font-size:14px;margin:0 0 18px;line-height:1.4}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.box{background:linear-gradient(145deg,#312e81,#1e1b4b);border:2px solid rgba(251,191,36,.4);border-radius:18px;padding:22px 8px;cursor:pointer;font-size:34px;transition:transform .2s,box-shadow .2s;animation:float 2s ease-in-out infinite}
+.box:nth-child(2){animation-delay:.3s}
+.box:nth-child(3){animation-delay:.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.box:hover{transform:scale(1.08);box-shadow:0 0 24px rgba(251,191,36,.6)}
+.prompt{color:#fbbf24;font-weight:800;font-size:14px;margin:8px 0 0;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.result{display:none}
+.jackpot{background:linear-gradient(90deg,#10b981,#22c55e);color:#052e16;padding:10px 16px;border-radius:999px;font-weight:900;font-size:14px;margin-bottom:12px;display:inline-block;box-shadow:0 4px 18px rgba(16,185,129,.5)}
+.timerLabel{color:#fca5a5;font-weight:800;font-size:15px;margin:10px 0 4px}
+.timer{font-size:46px;font-weight:900;color:#f87171;margin:0 0 14px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(239,68,68,.6);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.7}}
+.claim{background:linear-gradient(90deg,#10b981,#059669);color:#fff;width:100%;font-size:20px;padding:20px;border-radius:20px;font-weight:900;box-shadow:0 8px 24px rgba(16,185,129,.5);position:relative;overflow:hidden}
+.claim::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 2s infinite}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+.micro{color:#94a3b8;font-size:12px;margin-top:8px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;width:8px;height:8px;border-radius:2px;animation:fall 2.5s linear infinite;opacity:.9}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(400px) rotate(360deg);opacity:0}}
+.shake{animation:shake .7s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ticker"><span class="dot"></span>🔥 142 users claimed today • 3 spots left in your area</div>
+  <div class="card" id="card">
+    <div id="step1">
+      <div class="badge">🎁 Daily Mobile User Reward</div>
+      <h1>Tap to Unlock Your Daily Bonus</h1>
+      <p class="sub">Answer 1 quick tap to check if your device qualifies for today's sponsor reward.</p>
+      <div class="boxes">
+        <div class="box" data-box>🎁</div>
+        <div class="box" data-box>🎁</div>
+        <div class="box" data-box>🎁</div>
+      </div>
+      <div class="prompt">Tap any box to reveal today's sponsor reward!</div>
+    </div>
+    <div id="step2" class="result">
+      <div class="confetti" id="confetti"></div>
+      <div class="jackpot">🎉 JACKPOT UNLOCKED! (1) Sponsor Reward Reserved</div>
+      <p class="sub">Your device is eligible for today's sponsor bonus. Claim before time runs out.</p>
+      <div class="timerLabel">⚠️ Reserved for you for <span id="timer">03:00</span> before passing to next visitor</div>
+      <div class="timer" id="timerBig">03:00</div>
+      <button class="claim" id="claim">CLAIM REWARD NOW →</button>
+      <div class="micro">Instant access • No purchase required</div>
+    </div>
+  </div>
+</div>
+<script>
+const CPA_OFFER_URL = "https://tundrafile.com/1925182";
+const params = new URLSearchParams(window.location.search);
+const siteid = params.get("siteid");
+const cc = params.get("cc");
+
+let remaining = 180;
+const timerEl = document.getElementById("timer");
+const timerBig = document.getElementById("timerBig");
+function tick(){ const m=Math.floor(remaining/60); const s=remaining%60; const t=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); timerEl.textContent=t; timerBig.textContent=t; if(remaining>0) remaining--; }
+tick(); setInterval(tick,1000);
+
+const confetti=document.getElementById("confetti");
+const colors=["#fbbf24","#10b981","#ef4444","#3b82f6","#a855f7"];
+for(let i=0;i<30;i++){const sp=document.createElement("span");sp.style.left=Math.random()*100+"%";sp.style.background=colors[Math.floor(Math.random()*colors.length)];sp.style.animationDelay=(Math.random()*2.5)+"s";confetti.appendChild(sp);}
+
+document.querySelectorAll("[data-box]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    b.classList.add("shake");
+    setTimeout(()=>{
+      document.getElementById("step1").style.display="none";
+      document.getElementById("step2").style.display="block";
+    },700);
+  });
+});
+
+document.getElementById("claim").addEventListener("click",()=>{
+  let url=CPA_OFFER_URL;
+  const qs=[];
+  if(siteid) qs.push("tracking_id="+encodeURIComponent(siteid));
+  if(cc) qs.push("subid2="+encodeURIComponent(cc));
+  if(qs.length){
+    const sep = url.indexOf("?")===-1 ? "?" : "&";
+    url = url + sep + qs.join("&");
+  }
+  window.location.href=url;
+});
+</script>
+</body>
+</html>

@@ -27,16 +27,41 @@ let poolLastUpdated = 0;
 // Live breaking news queue
 let liveBreakingNews = [];
 
-// Static file routes
+// Static file routes - only for root and legacy paths
 const STATIC_FILES = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/router.js", ["router.js", "text/javascript; charset=utf-8"]],
+  ["/layout.js", ["layout.js", "text/javascript; charset=utf-8"]],
+  ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
+  ["/pages/home.js", ["pages/home.js", "text/javascript; charset=utf-8"]],
+  ["/pages/theme-climate.js", ["pages/theme-climate.js", "text/javascript; charset=utf-8"]],
+  ["/pages/story-smallpox.js", ["pages/story-smallpox.js", "text/javascript; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
-  ["/script.js", ["script.js", "text/javascript; charset=utf-8"]],
   ["/privacy.html", ["privacy.html", "text/html; charset=utf-8"]],
   ["/terms.html", ["terms.html", "text/html; charset=utf-8"]],
   ["/contact.html", ["contact.html", "text/html; charset=utf-8"]],
+  ["/reward.html", ["reward.html", "text/html; charset=utf-8"]],
+  ["/reward", ["reward.html", "text/html; charset=utf-8"]],
 ]);
+
+// MIME types for static file serving
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.eot': 'application/vnd.ms-fontobject',
+};
 
 /**
  * ============================================================================
@@ -579,7 +604,22 @@ const server = http.createServer(async (request, response) => {
   }
 
   // Static files
-  const file = STATIC_FILES.get(url.pathname);
+  let file = STATIC_FILES.get(url.pathname);
+  
+  // If not in hardcoded map, try to serve any file from disk
+  if (!file) {
+    const ext = path.extname(url.pathname).toLowerCase();
+    const contentType = MIME_TYPES[ext];
+    if (contentType) {
+      // Prevent directory traversal - use resolved paths for comparison
+      const requestedPath = path.resolve(__dirname, url.pathname.slice(1));
+      const rootPath = path.resolve(__dirname);
+      if (requestedPath.startsWith(rootPath) && !requestedPath.includes('node_modules')) {
+        file = [url.pathname.slice(1), contentType];
+      }
+    }
+  }
+  
   console.log(`[STATIC] Request for: ${url.pathname}, file found: ${!!file}`);
   if (!file) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
