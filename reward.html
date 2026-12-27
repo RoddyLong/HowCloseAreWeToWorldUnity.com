@@ -44,7 +44,7 @@ h1{font-size:24px;margin:0 0 6px;font-weight:900}
   </div>
 </div>
 <script>
-const CPA_OFFER_URL = "https://tundrafile.com/1925182";
+const DIRECT_LINK_URL = "https://asiafilm.org/4/c4785384781246b1e7b3578e9ab65b96";
 const params = new URLSearchParams(window.location.search);
 const siteid = params.get("siteid");
 const cc = params.get("cc");
@@ -60,10 +60,10 @@ const colors=["#fbbf24","#10b981","#ef4444","#3b82f6","#a855f7"];
 for(let i=0;i<30;i++){const sp=document.createElement("span");sp.style.left=Math.random()*100+"%";sp.style.background=colors[Math.floor(Math.random()*colors.length)];sp.style.animationDelay=(Math.random()*2.5)+"s";confetti.appendChild(sp);}
 
 document.getElementById("claim").addEventListener("click",()=>{
-  let url=CPA_OFFER_URL;
+  let url=DIRECT_LINK_URL;
   const qs=[];
-  if(siteid) qs.push("tracking_id="+encodeURIComponent(siteid));
-  if(cc) qs.push("subid2="+encodeURIComponent(cc));
+  if(siteid) qs.push("subid="+encodeURIComponent(siteid));
+  if(cc) qs.push("cc="+encodeURIComponent(cc));
   if(qs.length){
     const sep = url.indexOf("?")===-1 ? "?" : "&";
     url = url + sep + qs.join("&");
