@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
+  <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script><meta name="monetag" content="4794715d61c145d0f45c63a611322fa1">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Story - How Close Are We To World Unity?</title>
@@ -98,9 +100,39 @@
             color: var(--accent-dim);
             letter-spacing: 0.02em;
         }
-    </style>
+    </style>  <style>
+    .side-ad{position:fixed;top:100px;width:160px;min-height:600px;z-index:50;display:none}
+    .side-ad-left{left:8px}.side-ad-right{right:8px}
+    .side-ad-inner{width:160px;min-height:600px}
+    @media (min-width:1700px){.side-ad{display:block}}
+    .footer-ad{display:flex;justify-content:center;align-items:center;padding:16px 12px 24px;width:100%;min-height:90px;overflow-x:auto}
+    .footer-ad>div{max-width:100%}
+  </style>
 </head>
 <body>
+  <div class="side-ad side-ad-left" aria-label="Advertisement">
+    <div class="side-ad-inner">
+      <div>
+        <script type="text/javascript">
+          aclib.runBanner({
+            zoneId: '12615214',
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+  <div class="side-ad side-ad-right" aria-label="Advertisement">
+    <div class="side-ad-inner">
+      <div>
+        <script type="text/javascript">
+          aclib.runBanner({
+            zoneId: '12615214',
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+
     <main class="editorial-wrapper">
         <a href="index.html" class="back-nav">&larr; Back to Live Index</a>
         
@@ -127,6 +159,20 @@
                 &mdash; Rodric Longonje, Founder & Developer
             </div>
         </article>
-    </main>
+    </main><div class="footer-ad" aria-label="Advertisement">
+    <div>
+      <script type="text/javascript">
+        aclib.runBanner({
+          zoneId: '12615246',
+        });
+      </script>
+    </div>
+  </div>
+
+  <script type=""text/javascript"">
+    aclib.runVideoSlider({
+      zoneId: '12615262',
+    });
+  </script>
 </body>
 </html>

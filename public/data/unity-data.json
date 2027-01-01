@@ -1,0 +1,1398 @@
+{
+  "lastUpdated": "2027-01-01T02:43:07.210Z",
+  "index": {
+    "baselineScore": 63.038202,
+    "confidenceRange": [
+      61.6,
+      64.4
+    ],
+    "confidenceInterval": 1.4,
+    "label": "High Functional Integration",
+    "liveNote": "Calculated from World Bank & OpenAlex"
+  },
+  "weights": {
+    "scientific": 30,
+    "trade": 25,
+    "humanitarian": 25,
+    "peacekeeping": 20
+  },
+  "pillars": {
+    "scientific": {
+      "name": "Scientific & Technical Collaboration",
+      "score": 13.29,
+      "raw": 6.646914295634818,
+      "rawUnit": "pct_international_coauthorship",
+      "source": "OpenAlex",
+      "sourceUrl": "https://api.openalex.org/works"
+    },
+    "trade": {
+      "name": "Global Trade & Integration",
+      "score": 82.02,
+      "raw": 69.7192159586291,
+      "rawUnit": "trade_pct_gdp",
+      "rawYear": 2025,
+      "source": "World Bank WDI (NE.TRD.GNFS.ZS)",
+      "sourceUrl": "https://api.worldbank.org/v2/country/WLD/indicator/NE.TRD.GNFS.ZS?format=json"
+    },
+    "humanitarian": {
+      "name": "Humanitarian Aid & Development",
+      "score": 99.72,
+      "raw": 259484140625,
+      "rawUnit": "oda_constant_usd",
+      "rawYear": 2023,
+      "source": "World Bank WDI (WLD, DT.ODA.ODAT.KD)",
+      "sourceUrl": "https://api.worldbank.org/v2/country/DAC/indicator/DT.ODA.ODAT.KD?format=json"
+    },
+    "peacekeeping": {
+      "name": "Global Connectivity & Multilateral Governance",
+      "score": 68.07,
+      "raw": 74.1,
+      "rawUnit": "internet_users_pct",
+      "rawYear": 2025,
+      "treatyScore": 50,
+      "source": "World Bank WDI (IT.NET.USER.ZS) + UN treaty milestones",
+      "sourceUrl": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS?format=json"
+    }
+  },
+  "history": [
+    {
+      "year": 1950,
+      "value": 15.292824,
+      "scientific": 0.4107,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.20535348743509593,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1951,
+      "value": 15.294513,
+      "scientific": 0.4163,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.20816921816323883,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1952,
+      "value": 15.316908,
+      "scientific": 0.491,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.2454936981828593,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1953,
+      "value": 15.343361,
+      "scientific": 0.5792,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.2895814761080716,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1954,
+      "value": 15.343667,
+      "scientific": 0.5802,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.2900928467418486,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1955,
+      "value": 15.350746,
+      "scientific": 0.6038,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.3018911540663115,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1956,
+      "value": 15.390528,
+      "scientific": 0.7364,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.36819466104274234,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1957,
+      "value": 15.383142,
+      "scientific": 0.7118,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.355883629606878,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1958,
+      "value": 15.397193,
+      "scientific": 0.7586,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.37930257736827955,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1959,
+      "value": 15.429881,
+      "scientific": 0.8676,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.4337817885015728,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1960,
+      "value": 15.421772,
+      "scientific": 0.8405,
+      "trade": 30.2809,
+      "humanitarian": 17.9775,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.42026683093682626,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 46780871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1961,
+      "value": 16.308877,
+      "scientific": 1.0495,
+      "trade": 30.2809,
+      "humanitarian": 21.2752,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.5247551552733895,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 55361984375,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1962,
+      "value": 16.249648,
+      "scientific": 1.0915,
+      "trade": 30.2809,
+      "humanitarian": 20.9879,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.5457432798822527,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 54614398437.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1963,
+      "value": 16.564897,
+      "scientific": 1.164,
+      "trade": 30.2809,
+      "humanitarian": 22.1618,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.5820139373313322,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 57669230468.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1964,
+      "value": 16.157057,
+      "scientific": 1.2629,
+      "trade": 30.2809,
+      "humanitarian": 20.4118,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.6314562730722801,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 53115347656.25,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1965,
+      "value": 16.631595,
+      "scientific": 1.4031,
+      "trade": 30.2809,
+      "humanitarian": 22.1418,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.7015331932446104,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 57617050781.25,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1966,
+      "value": 16.668145,
+      "scientific": 1.457,
+      "trade": 30.2809,
+      "humanitarian": 22.2232,
+      "peacekeeping": 15.525,
+      "raw": {
+        "scientificIntlSharePct": 0.7285005642279481,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 57829074218.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1967,
+      "value": 17.179211,
+      "scientific": 1.6602,
+      "trade": 30.2809,
+      "humanitarian": 22.0236,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 0.8301080899740616,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 57309695312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1968,
+      "value": 16.552927,
+      "scientific": 1.7044,
+      "trade": 30.2809,
+      "humanitarian": 19.4655,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 0.852209819228608,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 50652824218.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1969,
+      "value": 16.522868,
+      "scientific": 1.7657,
+      "trade": 30.2809,
+      "humanitarian": 19.2717,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 0.8828269203026765,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 50148726562.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1970,
+      "value": 16.876825,
+      "scientific": 1.8164,
+      "trade": 30.2809,
+      "humanitarian": 20.6267,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 0.9081936988232743,
+        "tradePctGdp": 25.7388035567858,
+        "odaConstantUsd": 53674558593.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1971,
+      "value": 17.261505,
+      "scientific": 2.0745,
+      "trade": 30.322,
+      "humanitarian": 21.8146,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.037253095325899,
+        "tradePctGdp": 25.7737341241602,
+        "odaConstantUsd": 56765660156.25,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1972,
+      "value": 17.266894,
+      "scientific": 2.2411,
+      "trade": 30.5458,
+      "humanitarian": 21.4124,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.1205671946313298,
+        "tradePctGdp": 25.9639591984084,
+        "odaConstantUsd": 55719078125,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1973,
+      "value": 18.826931,
+      "scientific": 2.4186,
+      "trade": 34.1044,
+      "humanitarian": 23.881,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.209286525093006,
+        "tradePctGdp": 28.9887805722093,
+        "odaConstantUsd": 62142871093.75,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1974,
+      "value": 21.312571,
+      "scientific": 2.423,
+      "trade": 39.6938,
+      "humanitarian": 28.2289,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.2114860616223013,
+        "tradePctGdp": 33.7397633387076,
+        "odaConstantUsd": 73456898437.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1975,
+      "value": 21.986159,
+      "scientific": 2.5585,
+      "trade": 37.567,
+      "humanitarian": 32.8874,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.2792696787498825,
+        "tradePctGdp": 31.9319527094252,
+        "odaConstantUsd": 85579218750,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1976,
+      "value": 21.996199,
+      "scientific": 2.7289,
+      "trade": 38.4925,
+      "humanitarian": 31.7977,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.3644336141214108,
+        "tradePctGdp": 32.7185952198026,
+        "odaConstantUsd": 82743625000,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1977,
+      "value": 22.064753,
+      "scientific": 2.8714,
+      "trade": 38.9187,
+      "humanitarian": 31.4746,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.4357232510711746,
+        "tradePctGdp": 33.0808978468167,
+        "odaConstantUsd": 81902812500,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1978,
+      "value": 23.028674,
+      "scientific": 3.1437,
+      "trade": 39.3855,
+      "humanitarian": 34.5367,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.571868319794784,
+        "tradePctGdp": 33.4776880664826,
+        "odaConstantUsd": 89871039062.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1979,
+      "value": 23.962779,
+      "scientific": 3.2813,
+      "trade": 41.9425,
+      "humanitarian": 35.5511,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.64063211866139,
+        "tradePctGdp": 35.6510894790175,
+        "odaConstantUsd": 92510820312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1980,
+      "value": 25.404706,
+      "scientific": 3.3606,
+      "trade": 45.4445,
+      "humanitarian": 37.7216,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.6802856523258196,
+        "tradePctGdp": 38.6278598125883,
+        "odaConstantUsd": 98158757812.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1981,
+      "value": 25.637073,
+      "scientific": 3.8165,
+      "trade": 45.9639,
+      "humanitarian": 37.5846,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.9082472482746953,
+        "tradePctGdp": 39.0692840221504,
+        "odaConstantUsd": 97802359375,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1982,
+      "value": 24.382837,
+      "scientific": 3.9998,
+      "trade": 43.5961,
+      "humanitarian": 34.7155,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 1.999896424423121,
+        "tradePctGdp": 37.056680033685,
+        "odaConstantUsd": 90336328125,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1983,
+      "value": 24.198291,
+      "scientific": 4.2412,
+      "trade": 42.5991,
+      "humanitarian": 34.6846,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.1205861766718432,
+        "tradePctGdp": 36.2092653447063,
+        "odaConstantUsd": 90255968750,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1984,
+      "value": 25.062634,
+      "scientific": 4.6431,
+      "trade": 44.1258,
+      "humanitarian": 36.133,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.3215729405633003,
+        "tradePctGdp": 37.5069270313365,
+        "odaConstantUsd": 94024835937.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1985,
+      "value": 25.67127,
+      "scientific": 4.7502,
+      "trade": 43.591,
+      "humanitarian": 38.9738,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.3751148344842465,
+        "tradePctGdp": 37.0523178244094,
+        "odaConstantUsd": 101417335937.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1986,
+      "value": 24.65308,
+      "scientific": 4.9231,
+      "trade": 40.6874,
+      "humanitarian": 37.5971,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.4615728446020944,
+        "tradePctGdp": 34.5842927061203,
+        "odaConstantUsd": 97834898437.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1987,
+      "value": 24.336757,
+      "scientific": 5.1347,
+      "trade": 42.1779,
+      "humanitarian": 34.5875,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.5673576615404268,
+        "tradePctGdp": 35.8512058113496,
+        "odaConstantUsd": 90003195312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1988,
+      "value": 24.756397,
+      "scientific": 5.3851,
+      "trade": 44.3033,
+      "humanitarian": 33.8401,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.692574165648704,
+        "tradePctGdp": 37.6578085100968,
+        "odaConstantUsd": 88058382812.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1989,
+      "value": 25.20446,
+      "scientific": 5.6493,
+      "trade": 44.763,
+      "humanitarian": 34.8557,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.824638313981638,
+        "tradePctGdp": 38.0485837361914,
+        "odaConstantUsd": 90701070312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1990,
+      "value": 26.422707,
+      "scientific": 5.7512,
+      "trade": 44.8251,
+      "humanitarian": 39.5443,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 2.875575267860045,
+        "tradePctGdp": 38.1013749971206,
+        "odaConstantUsd": 102901781250,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1991,
+      "value": 26.722277,
+      "scientific": 6.3974,
+      "trade": 44.4305,
+      "humanitarian": 40.3617,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 3.198723323161492,
+        "tradePctGdp": 37.7659398796235,
+        "odaConstantUsd": 105028687500,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1992,
+      "value": 27.110819,
+      "scientific": 6.7261,
+      "trade": 47.822,
+      "humanitarian": 38.1299,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 3.3630550310079927,
+        "tradePctGdp": 40.648704913262,
+        "odaConstantUsd": 99221335937.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1993,
+      "value": 26.510186,
+      "scientific": 7.165,
+      "trade": 47.2546,
+      "humanitarian": 35.7682,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 3.5824939676355347,
+        "tradePctGdp": 40.1663997543745,
+        "odaConstantUsd": 93075570312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1994,
+      "value": 27.009376,
+      "scientific": 7.5196,
+      "trade": 48.2523,
+      "humanitarian": 36.3417,
+      "peacekeeping": 18.025,
+      "raw": {
+        "scientificIntlSharePct": 3.759802702757189,
+        "tradePctGdp": 41.0144513604538,
+        "odaConstantUsd": 94567953125,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1995,
+      "value": 26.936205,
+      "scientific": 7.7615,
+      "trade": 50.2907,
+      "humanitarian": 30.7204,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 3.8807291888254913,
+        "tradePctGdp": 42.7470894268587,
+        "odaConstantUsd": 79940250000,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1996,
+      "value": 27.810367,
+      "scientific": 8.3374,
+      "trade": 50.3948,
+      "humanitarian": 33.4217,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.1687158346829944,
+        "tradePctGdp": 42.8355932385472,
+        "odaConstantUsd": 86969695312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1997,
+      "value": 27.323038,
+      "scientific": 8.8886,
+      "trade": 52.7127,
+      "humanitarian": 28.4931,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.444320636516929,
+        "tradePctGdp": 44.805789840501,
+        "odaConstantUsd": 74144429687.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1998,
+      "value": 28.213073,
+      "scientific": 9.4026,
+      "trade": 53.4105,
+      "humanitarian": 30.7387,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.701314253532321,
+        "tradePctGdp": 45.3989075813668,
+        "odaConstantUsd": 79987820312.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 1999,
+      "value": 28.223614,
+      "scientific": 9.5188,
+      "trade": 53.9408,
+      "humanitarian": 30.1111,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.759420704415462,
+        "tradePctGdp": 45.8496514442664,
+        "odaConstantUsd": 78354750000,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2000,
+      "value": 29.223081,
+      "scientific": 9.3339,
+      "trade": 59.0951,
+      "humanitarian": 29.1765,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.6669680873008454,
+        "tradePctGdp": 50.2308184897611,
+        "odaConstantUsd": 75922843750,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2001,
+      "value": 29.735542,
+      "scientific": 9.5712,
+      "trade": 57.7771,
+      "humanitarian": 32.2596,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.7856121740682855,
+        "tradePctGdp": 49.1105675438748,
+        "odaConstantUsd": 83945500000,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2002,
+      "value": 31.006625,
+      "scientific": 9.8079,
+      "trade": 57.7586,
+      "humanitarian": 37.0784,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.903973936900885,
+        "tradePctGdp": 49.0948010477944,
+        "odaConstantUsd": 96484960937.5,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2003,
+      "value": 31.851842,
+      "scientific": 10.0146,
+      "trade": 59.8382,
+      "humanitarian": 38.1317,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 5.007286793121339,
+        "tradePctGdp": 50.8624833262782,
+        "odaConstantUsd": 99225828125,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2004,
+      "value": 33.178092,
+      "scientific": 9.9633,
+      "trade": 63.9422,
+      "humanitarian": 39.3942,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 4.981634531818062,
+        "tradePctGdp": 54.3508919524969,
+        "odaConstantUsd": 102511234375,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2005,
+      "value": 36.957265,
+      "scientific": 10.2388,
+      "trade": 66.3068,
+      "humanitarian": 51.8156,
+      "peacekeeping": 21.775,
+      "raw": {
+        "scientificIntlSharePct": 5.119421778677418,
+        "tradePctGdp": 56.3607890902257,
+        "odaConstantUsd": 134834125000,
+        "internetUsersPct": 15.7
+      }
+    },
+    {
+      "year": 2006,
+      "value": 37.495301,
+      "scientific": 10.8804,
+      "trade": 68.739,
+      "humanitarian": 49.7456,
+      "peacekeeping": 23.05,
+      "raw": {
+        "scientificIntlSharePct": 5.440219724110457,
+        "tradePctGdp": 58.4281773508714,
+        "odaConstantUsd": 129447609375,
+        "internetUsersPct": 17.4
+      }
+    },
+    {
+      "year": 2007,
+      "value": 37.280514,
+      "scientific": 10.8138,
+      "trade": 69.1688,
+      "humanitarian": 46.7367,
+      "peacekeeping": 25.3,
+      "raw": {
+        "scientificIntlSharePct": 5.406894602081228,
+        "tradePctGdp": 58.7934752194079,
+        "odaConstantUsd": 121617804687.5,
+        "internetUsersPct": 20.4
+      }
+    },
+    {
+      "year": 2008,
+      "value": 39.599516,
+      "scientific": 11.2322,
+      "trade": 71.0412,
+      "humanitarian": 52.1383,
+      "peacekeeping": 27.175,
+      "raw": {
+        "scientificIntlSharePct": 5.616081464105947,
+        "tradePctGdp": 60.3849795503898,
+        "odaConstantUsd": 135673796875,
+        "internetUsersPct": 22.9
+      }
+    },
+    {
+      "year": 2009,
+      "value": 37.991826,
+      "scientific": 11.4035,
+      "trade": 61.1086,
+      "humanitarian": 53.8745,
+      "peacekeeping": 29.125,
+      "raw": {
+        "scientificIntlSharePct": 5.701748448988717,
+        "tradePctGdp": 51.9423236423948,
+        "odaConstantUsd": 140191656250,
+        "internetUsersPct": 25.5
+      }
+    },
+    {
+      "year": 2010,
+      "value": 39.149181,
+      "scientific": 11.6801,
+      "trade": 66.2205,
+      "humanitarian": 51.2001,
+      "peacekeeping": 31.45,
+      "raw": {
+        "scientificIntlSharePct": 5.840035359744544,
+        "tradePctGdp": 56.2874199534329,
+        "odaConstantUsd": 133232500000,
+        "internetUsersPct": 28.6
+      }
+    },
+    {
+      "year": 2011,
+      "value": 41.641666,
+      "scientific": 11.8541,
+      "trade": 69.8661,
+      "humanitarian": 55.8757,
+      "peacekeeping": 33.25,
+      "raw": {
+        "scientificIntlSharePct": 5.927030003575531,
+        "tradePctGdp": 59.3862150703477,
+        "odaConstantUsd": 145399062500,
+        "internetUsersPct": 31
+      }
+    },
+    {
+      "year": 2012,
+      "value": 41.910894,
+      "scientific": 12.4827,
+      "trade": 69.8579,
+      "humanitarian": 54.7064,
+      "peacekeeping": 35.125,
+      "raw": {
+        "scientificIntlSharePct": 6.241372899617339,
+        "tradePctGdp": 59.3791988580584,
+        "odaConstantUsd": 142356437500,
+        "internetUsersPct": 33.5
+      }
+    },
+    {
+      "year": 2013,
+      "value": 43.616817,
+      "scientific": 12.9991,
+      "trade": 69.0683,
+      "humanitarian": 60.5,
+      "peacekeeping": 36.625,
+      "raw": {
+        "scientificIntlSharePct": 6.499570710281029,
+        "tradePctGdp": 58.7080245731902,
+        "odaConstantUsd": 157432578125,
+        "internetUsersPct": 35.5
+      }
+    },
+    {
+      "year": 2014,
+      "value": 44.997991,
+      "scientific": 13.4615,
+      "trade": 68.3635,
+      "humanitarian": 64.9147,
+      "peacekeeping": 38.2,
+      "raw": {
+        "scientificIntlSharePct": 6.730725067464864,
+        "tradePctGdp": 58.108963618846,
+        "odaConstantUsd": 168920468750,
+        "internetUsersPct": 37.6
+      }
+    },
+    {
+      "year": 2015,
+      "value": 45.40622,
+      "scientific": 14.0834,
+      "trade": 65.5035,
+      "humanitarian": 65.2214,
+      "peacekeeping": 42.5,
+      "raw": {
+        "scientificIntlSharePct": 7.041678722366797,
+        "tradePctGdp": 55.6779380413468,
+        "odaConstantUsd": 169718453125,
+        "internetUsersPct": 40
+      }
+    },
+    {
+      "year": 2016,
+      "value": 47.153835,
+      "scientific": 14.9701,
+      "trade": 63.3519,
+      "humanitarian": 71.0194,
+      "peacekeeping": 45.35,
+      "raw": {
+        "scientificIntlSharePct": 7.485030001641814,
+        "tradePctGdp": 53.8491017048413,
+        "odaConstantUsd": 184805921875,
+        "internetUsersPct": 43.8
+      }
+    },
+    {
+      "year": 2017,
+      "value": 48.649568,
+      "scientific": 15.9222,
+      "trade": 65.2779,
+      "humanitarian": 72.2537,
+      "peacekeeping": 47.45,
+      "raw": {
+        "scientificIntlSharePct": 7.9610839733277015,
+        "tradePctGdp": 55.4862498313548,
+        "odaConstantUsd": 188017921875,
+        "internetUsersPct": 46.6
+      }
+    },
+    {
+      "year": 2018,
+      "value": 49.629414,
+      "scientific": 17.1932,
+      "trade": 67.0565,
+      "humanitarian": 71.0092,
+      "peacekeeping": 49.775,
+      "raw": {
+        "scientificIntlSharePct": 8.596624649278647,
+        "tradePctGdp": 56.9980360767144,
+        "odaConstantUsd": 184779531250,
+        "internetUsersPct": 49.7
+      }
+    },
+    {
+      "year": 2019,
+      "value": 50.079628,
+      "scientific": 18.2087,
+      "trade": 65.6314,
+      "humanitarian": 70.4967,
+      "peacekeeping": 52.925,
+      "raw": {
+        "scientificIntlSharePct": 9.104330718359934,
+        "tradePctGdp": 55.7866709530612,
+        "odaConstantUsd": 183445906250,
+        "internetUsersPct": 53.9
+      }
+    },
+    {
+      "year": 2020,
+      "value": 52.972539,
+      "scientific": 19.2079,
+      "trade": 60.9811,
+      "humanitarian": 81.6796,
+      "peacekeeping": 57.725,
+      "raw": {
+        "scientificIntlSharePct": 9.603964909032554,
+        "tradePctGdp": 51.833917387389,
+        "odaConstantUsd": 212545718750,
+        "internetUsersPct": 60.3
+      }
+    },
+    {
+      "year": 2021,
+      "value": 55.211877,
+      "scientific": 20.9465,
+      "trade": 66.4608,
+      "humanitarian": 80.8509,
+      "peacekeeping": 60.5,
+      "raw": {
+        "scientificIntlSharePct": 10.473259080009473,
+        "tradePctGdp": 56.4916680948772,
+        "odaConstantUsd": 210389390625,
+        "internetUsersPct": 64
+      }
+    },
+    {
+      "year": 2022,
+      "value": 62.263206,
+      "scientific": 21.1971,
+      "trade": 73.1164,
+      "humanitarian": 100,
+      "peacekeeping": 63.125,
+      "raw": {
+        "scientificIntlSharePct": 10.598529829454792,
+        "tradePctGdp": 62.1488983183731,
+        "odaConstantUsd": 260218984375,
+        "internetUsersPct": 67.5
+      }
+    },
+    {
+      "year": 2023,
+      "value": 61.304349,
+      "scientific": 20.9155,
+      "trade": 68.2812,
+      "humanitarian": 99.7176,
+      "peacekeeping": 65.15,
+      "raw": {
+        "scientificIntlSharePct": 10.457728840291205,
+        "tradePctGdp": 58.0390564987088,
+        "odaConstantUsd": 259484140625,
+        "internetUsersPct": 70.2
+      }
+    },
+    {
+      "year": 2024,
+      "value": 61.522248,
+      "scientific": 21.1926,
+      "trade": 67.5603,
+      "humanitarian": 99.7176,
+      "peacekeeping": 66.725,
+      "raw": {
+        "scientificIntlSharePct": 10.596290640781678,
+        "tradePctGdp": 57.4262464420788,
+        "odaConstantUsd": 259484140625,
+        "internetUsersPct": 72.3
+      }
+    },
+    {
+      "year": 2025,
+      "value": 64.276932,
+      "scientific": 17.4229,
+      "trade": 82.0226,
+      "humanitarian": 99.7176,
+      "peacekeeping": 68.075,
+      "raw": {
+        "scientificIntlSharePct": 8.71146517703281,
+        "tradePctGdp": 69.7192159586291,
+        "odaConstantUsd": 259484140625,
+        "internetUsersPct": 74.1
+      }
+    },
+    {
+      "year": 2026,
+      "value": 63.038202,
+      "scientific": 13.2938,
+      "trade": 82.0226,
+      "humanitarian": 99.7176,
+      "peacekeeping": 68.075,
+      "raw": {
+        "scientificIntlSharePct": 6.646914295634818,
+        "tradePctGdp": 69.7192159586291,
+        "odaConstantUsd": 259484140625,
+        "internetUsersPct": 74.1
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "https://openalex.org/W7118179004",
+      "title": "Analysis of Historical Climate Change and Variability in the Selected districts of Eastern Ethiopia",
+      "date": "2026-12-31",
+      "countries": [
+        "ET",
+        "FR",
+        "IT",
+        "CO"
+      ],
+      "doi": "10.5281/zenodo.18146009",
+      "url": "https://doi.org/10.5281/zenodo.18146009",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+      "date": "2026-12-31",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7118216099",
+      "title": "Boosting Biomass Electrooxidation using Synergistic Copper Vanadium Catalytic Interfaces",
+      "date": "2026-12-31",
+      "countries": [
+        "CN",
+        "GB",
+        "SG"
+      ],
+      "doi": "10.1021/acsami.6c20649",
+      "url": "https://doi.org/10.1021/acsami.6c20649",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "date": "2026-12-31",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7129724598",
+      "title": "RNA functional modulation by Mitoxantrone via RNA structural ensemble repartitioning",
+      "date": "2026-12-31",
+      "countries": [
+        "NL",
+        "SK",
+        "GB",
+        "US"
+      ],
+      "doi": "10.5281/zenodo.15874380",
+      "url": "https://doi.org/10.5281/zenodo.15874380",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169094",
+      "title": "Gaza farmers slowly return to damaged fields",
+      "date": "2026-12-31",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169094",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7202262594",
+      "title": "Microlepidoptera of Croatia. Gelechioidea Part 1: Autostichidae, Lecithoceridae, Lypusidae, Depressariidae, Peleopodidae, Pterolonchidae, Elachistidae, Scythrididae, Blastobasidae, and Momphidae",
+      "date": "2026-12-31",
+      "countries": [
+        "NO",
+        "CH",
+        "AT",
+        "HU",
+        "CZ"
+      ],
+      "doi": "10.20302/nc.2026.35.27",
+      "url": "https://doi.org/10.20302/nc.2026.35.27",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+      "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
+      "date": "2026-12-31",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7204912965",
+      "title": "The Impact of Quality Management Methods and Tools on the Profitability of Manufacturing Enterprises: Sectoral Differences across Manufacturing Industries",
+      "date": "2026-12-31",
+      "countries": [
+        "SK",
+        "PL",
+        "BG"
+      ],
+      "doi": "10.62222/hlof5221",
+      "url": "https://doi.org/10.62222/hlof5221",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+      "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
+      "date": "2026-12-31",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7212404145",
+      "title": "LA INTERPRETACIÓN DEL TÉRMINO JUDICIAL PARA ACUDIR AL CONSEJO DE ESTADO EN LA FORMULACIÓN DE EXTENSIÓN DE JURISPRUDENCIA",
+      "date": "2026-12-31",
+      "countries": [
+        "CO",
+        "CL",
+        "PH"
+      ],
+      "doi": "10.21017/rev.repub.1233",
+      "url": "https://doi.org/10.21017/rev.repub.1233",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169091",
+      "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
+      "date": "2026-12-30",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169091",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7212421644",
+      "title": "Sustainable Group Resource Real Location in Two-Stage Production Processes: A Stochastic Data Envelopment Analysis Approach",
+      "date": "2026-12-31",
+      "countries": [
+        "OM",
+        "TR",
+        "IR"
+      ],
+      "doi": "10.57647/mathsci.f8de.9m76",
+      "url": "https://doi.org/10.57647/mathsci.f8de.9m76",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169090",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "date": "2026-12-30",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169090",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7213309038",
+      "title": "Digital Transformation of Grants Management for TB, Leprosy, and Lung Disease Programs in Kenya",
+      "date": "2026-12-31",
+      "countries": [
+        "KE",
+        "US",
+        "TZ"
+      ],
+      "doi": "10.61440/jems.2026.v1.07",
+      "url": "https://doi.org/10.61440/jems.2026.v1.07",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
+      "date": "2026-12-30",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7213498633",
+      "title": "Effect of Biochar and Chemical Fertilizers on Growth, Nutrient Uptake in Banana Crops, Soil Nutrient Dynamics in Slightly Alkaline Soils Sindh Pakistan",
+      "date": "2026-12-31",
+      "countries": [
+        "PK",
+        "CN",
+        "DK"
+      ],
+      "doi": "10.57647/ijrowa.2026.1504.38",
+      "url": "https://doi.org/10.57647/ijrowa.2026.1504.38",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "date": "2026-12-30",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7216489564",
+      "title": "EMPOWERING HOTEL EMPLOYEES FOR ADAPTIVE PERFORMANCE: DO TASK CRAFTING AND RESILIENT WORK BEHAVIOR MATTER?",
+      "date": "2026-12-31",
+      "countries": [
+        "EG",
+        "SA",
+        "ES"
+      ],
+      "doi": "10.30892/gtg.68404-1885",
+      "url": "https://doi.org/10.30892/gtg.68404-1885",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    },
+    {
+      "id": "https://news.un.org/feed/view/en/story/2026/12/1169087",
+      "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
+      "date": "2026-12-29",
+      "source": "UN News",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169087",
+      "citation": "UN News • Official Report",
+      "category": "Multilateral Peacekeeping & Diplomacy"
+    },
+    {
+      "id": "https://openalex.org/W7220847507",
+      "title": "THE IMPACT OF RESEARCH AND DEVELOPMENT COSTS ON THE OPERATIONAL PROFITS OF JORDANIAN COMPANIES",
+      "date": "2026-12-31",
+      "countries": [
+        "JO",
+        "MY",
+        "AE"
+      ],
+      "doi": "10.30892/gtg.68409-1890",
+      "url": "https://doi.org/10.30892/gtg.68409-1890",
+      "source": "OpenAlex",
+      "citation": "OpenAlex • DOI Link",
+      "category": "Scientific & Technical Collaboration"
+    }
+  ]
+}

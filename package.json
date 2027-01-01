@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"
   }

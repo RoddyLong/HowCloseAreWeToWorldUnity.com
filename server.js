@@ -31,6 +31,9 @@ let liveBreakingNews = [];
 const STATIC_FILES = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/methodology.html", ["methodology.html", "text/html; charset=utf-8"]],
+  ["/methodology", ["methodology.html", "text/html; charset=utf-8"]],
+  ["/404.html", ["404.html", "text/html; charset=utf-8"]],
   ["/router.js", ["router.js", "text/javascript; charset=utf-8"]],
   ["/layout.js", ["layout.js", "text/javascript; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
@@ -39,10 +42,15 @@ const STATIC_FILES = new Map([
   ["/pages/story-smallpox.js", ["pages/story-smallpox.js", "text/javascript; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/privacy.html", ["privacy.html", "text/html; charset=utf-8"]],
+  ["/privacy", ["privacy.html", "text/html; charset=utf-8"]],
   ["/terms.html", ["terms.html", "text/html; charset=utf-8"]],
+  ["/terms", ["terms.html", "text/html; charset=utf-8"]],
   ["/contact.html", ["contact.html", "text/html; charset=utf-8"]],
   ["/reward.html", ["reward.html", "text/html; charset=utf-8"]],
   ["/reward", ["reward.html", "text/html; charset=utf-8"]],
+  ["/robots.txt", ["public/robots.txt", "text/plain; charset=utf-8"]],
+  ["/sitemap.xml", ["public/sitemap.xml", "application/xml; charset=utf-8"]],
+  ["/ads.txt", ["public/ads.txt", "text/plain; charset=utf-8"]],
 ]);
 
 // MIME types for static file serving
@@ -622,8 +630,16 @@ const server = http.createServer(async (request, response) => {
   
   console.log(`[STATIC] Request for: ${url.pathname}, file found: ${!!file}`);
   if (!file) {
-    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Not found");
+    const notFoundPath = path.join(__dirname, "404.html");
+    fs.readFile(notFoundPath, (err, contents) => {
+      if (err) {
+        response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        response.end("Not found");
+        return;
+      }
+      response.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      response.end(request.method === "HEAD" ? undefined : contents);
+    });
     return;
   }
 
@@ -655,11 +671,72 @@ function serveStaticFile(request, response, fileName, contentType) {
 setInterval(updateGlobalPool, 2 * 60 * 1000);
 setInterval(fetchLiveBreakingNews, LIVE_FETCH_INTERVAL_MS);
 
+/**
+ * Automatic unity-data.json refresh (OpenAlex + World Bank + UN News).
+ * Runs in background, never blocks server startup, and never crashes the server.
+ */
+const UNITY_DATA_FILE = path.join(__dirname, "public", "data", "unity-data.json");
+const UNITY_DATA_REFRESH_MS = 24 * 60 * 60 * 1000;
+let unityDataRefreshInFlight = false;
+
+async function refreshUnityData(reason = "scheduled") {
+  if (unityDataRefreshInFlight) {
+    console.log(`[UNITY-DATA] Refresh skipped (${reason}): update already in progress`);
+    return;
+  }
+  unityDataRefreshInFlight = true;
+  const started = new Date().toISOString();
+  console.log(`[UNITY-DATA] Refresh started (${reason}) at ${started}`);
+  try {
+    const updater = require("./scripts/update-index-data.js");
+    if (!updater || typeof updater.main !== "function") {
+      throw new Error("update-index-data.js does not export main()");
+    }
+    await updater.main();
+    const stamp = new Date().toISOString();
+    console.log(`[UNITY-DATA] Refresh complete at ${stamp} -> ${UNITY_DATA_FILE}`);
+  } catch (error) {
+    console.error(`[UNITY-DATA] Refresh failed (${reason}): ${(error && error.message) || error}`);
+    console.error("[UNITY-DATA] Serving existing unity-data.json (if present)");
+  } finally {
+    unityDataRefreshInFlight = false;
+  }
+}
+
+function getUnityDataFreshness() {
+  try {
+    if (!fs.existsSync(UNITY_DATA_FILE)) return { stale: true, reason: "missing" };
+    const stat = fs.statSync(UNITY_DATA_FILE);
+    const ageMs = Date.now() - stat.mtimeMs;
+    const ageHours = Math.round((ageMs / 3600000) * 10) / 10;
+    return { stale: ageMs > UNITY_DATA_REFRESH_MS, reason: `age=${ageHours}h`, ageMs };
+  } catch (error) {
+    return { stale: true, reason: `stat-error:${(error && error.message) || error}` };
+  }
+}
+
 server.listen(PORT, HOST, () => {
   console.log(`World Unity dashboard running at http://${HOST}:${PORT}`);
   console.log(`Reliable public RSS pipeline active`);
   console.log(`Global events pool: ${globalEventsPool.length} unique items`);
   console.log(`Live breaking news cycle: ${LIVE_FETCH_INTERVAL_MS}ms`);
+
+  const freshness = getUnityDataFreshness();
+  if (freshness.stale) {
+    console.log(`[UNITY-DATA] Data stale (${freshness.reason}); starting background refresh now`);
+    refreshUnityData("startup-stale").catch((error) => {
+      console.error(`[UNITY-DATA] Startup refresh error: ${(error && error.message) || error}`);
+    });
+  } else {
+    console.log(`[UNITY-DATA] Data fresh (${freshness.reason}); no startup refresh needed`);
+  }
+
+  setInterval(() => {
+    refreshUnityData("daily-schedule").catch((error) => {
+      console.error(`[UNITY-DATA] Scheduled refresh error: ${(error && error.message) || error}`);
+    });
+  }, UNITY_DATA_REFRESH_MS);
+  console.log(`[UNITY-DATA] Auto-refresh schedule active: every 24h (${UNITY_DATA_REFRESH_MS}ms)`);
 });
 
 // Kick off the initial pool fetch in the background (non-blocking)
