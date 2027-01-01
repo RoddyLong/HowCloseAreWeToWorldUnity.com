@@ -726,8 +726,21 @@ img, svg { display: block; }
 .side-ad-left { left: 8px; }
 .side-ad-right { right: 8px; }
 .side-ad-inner { width: 160px; min-height: 600px; }
-@media (min-width: 1700px) {
+@media (min-width: 1180px) {
   .side-ad { display: block; }
+  .page, .app-shell, .method-page {
+    width: calc(100% - 368px);
+    max-width: 1280px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .method-page { max-width: 980px; }
+  .header-inner {
+    width: calc(100% - 368px);
+    max-width: 1280px;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 .footer-ad {
   display: flex;
