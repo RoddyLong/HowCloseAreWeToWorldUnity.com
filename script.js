@@ -563,11 +563,31 @@ function bindModal() {
 }
 
 async function loadData() {
-  try {
-    const res = await fetch('/data/unity-data.json', { cache: 'no-store' });
+  const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+  const isFresh = (d) => {
+    const t = d && d.lastUpdated ? Date.parse(d.lastUpdated) : NaN;
+    return Number.isFinite(t) && (Date.now() - t) < MAX_AGE_MS;
+  };
+  const tryFetch = async (url) => {
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    state.data = await res.json();
-  } catch (_) { state.data = null; }
+    return res.json();
+  };
+  try {
+    const local = await tryFetch('/data/unity-data.json');
+    if (isFresh(local)) { state.data = local; return; }
+    try {
+      const fresh = await tryFetch('/api/cron-update');
+      if (fresh && (fresh.index || fresh.pillars)) { state.data = fresh; return; }
+    } catch (_) {}
+    state.data = local;
+  } catch (_) {
+    try {
+      const fresh = await tryFetch('/api/cron-update');
+      if (fresh && (fresh.index || fresh.pillars)) { state.data = fresh; return; }
+    } catch (_) {}
+    state.data = null;
+  }
 }
 
 function renderDrivers() {

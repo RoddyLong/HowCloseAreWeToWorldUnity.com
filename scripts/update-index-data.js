@@ -1,4 +1,4 @@
-const fs = require('node:fs');
+﻿const fs = require('node:fs');
 const path = require('node:path');
 
 const OUT = path.join(__dirname, '..', 'public', 'data', 'unity-data.json');
@@ -68,7 +68,7 @@ async function fetchOpenAlexEvidence() {
       doi,
       url: urlOut,
       source: 'OpenAlex',
-      citation: 'OpenAlex • DOI Link',
+      citation: 'OpenAlex â€¢ DOI Link',
       category: 'Scientific & Technical Collaboration'
     };
   }).filter(x => x.title && x.url && /^https?:\/\//.test(x.url));
@@ -131,7 +131,7 @@ async function fetchUNNewsRSS() {
       date,
       source: 'UN News',
       url: link,
-      citation: 'UN News • Official Report',
+      citation: 'UN News â€¢ Official Report',
       category: 'Multilateral Peacekeeping & Diplomacy'
     });
     if (items.length >= 10) break;
@@ -161,7 +161,7 @@ function treatyMilestoneScore(year) {
 
 function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
 
-async function main() {
+async function buildUnityData() {
   const [openAlexYearly, openAlexEvidence, tradeMap, odaRes, connectivityMap, unNews] = await Promise.all([
     fetchOpenAlexYearly().catch(e => { console.error('OpenAlex yearly failed:', e.message); return []; }),
     fetchOpenAlexEvidence().catch(e => { console.error('OpenAlex evidence failed:', e.message); return []; }),
@@ -272,14 +272,23 @@ async function main() {
     evidence: filteredEvidence
   };
 
-  fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
-  console.log(`Wrote ${filteredEvidence.length} evidence items (${openAlexEvidence.length} OpenAlex, ${unNews.length} UN News)`);
+  try {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
+    console.log(`Wrote ${filteredEvidence.length} evidence items (${openAlexEvidence.length} OpenAlex, ${unNews.length} UN News)`);
+  } catch (err) {
+    console.warn(`Could not write ${OUT}: ${err.message}`);
+  }
   console.log(`Baseline ${out.index.baselineScore} range ${out.index.confidenceRange.join('-')}`);
   console.log(`History ${out.history.length} years (${out.history[0].year}-${out.history[out.history.length - 1].year})`);
+  return out;
 }
 
-module.exports = { main, OUT };
+async function main() {
+  return buildUnityData();
+}
+
+module.exports = { main, buildUnityData, OUT };
 
 if (require.main === module) {
   main().catch(err => { console.error(err); process.exit(1); });

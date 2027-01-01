@@ -1,0 +1,333 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  
+  <script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="description" content="A transparent, data-driven index tracking cross-border collaboration, shared governance, and global integration (1950&ndash;2026).">
+  <meta property="og:title" content="How Close Are We To World Unity? | Global Cooperation Index">
+  <meta property="og:description" content="A transparent, data-driven index tracking cross-border collaboration, shared governance, and global integration (1950&ndash;2026). Built from World Bank and OpenAlex data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://howclosearewetoworldunity.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How Close Are We To World Unity? | Global Cooperation Index">
+  <meta name="twitter:description" content="A transparent, data-driven index tracking cross-border collaboration, shared governance, and global integration (1950&ndash;2026).">
+  <title>How Close Are We To World Unity?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="side-ad side-ad-left" aria-label="Advertisement">
+    <div class="side-ad-inner">
+      <div>
+        <script type="text/javascript">
+          aclib.runBanner({
+            zoneId: '12615214',
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+  <div class="side-ad side-ad-right" aria-label="Advertisement">
+    <div class="side-ad-inner">
+      <div>
+        <script type="text/javascript">
+          aclib.runBanner({
+            zoneId: '12615214',
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo" aria-label="How Close Are We To World Unity?">
+          <span class="logo-top">HOW CLOSE ARE WE TO</span>
+          <span class="logo-bottom">WORLD UNITY?</span>
+        </div>
+        <span class="edition-pill">2026 EDITION</span>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#index">The Index</a>
+        <a href="methodology.html">Data &amp; Methodology</a>
+        <a href="methodology.html#indicators-12">Indicators (12)</a>
+        <a href="#ledger">Evidence Ledger</a>
+        <a href="methodology.html#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-outline" id="download-csv" type="button">&darr; Download Data (CSV)</button>
+        <div class="search-wrap">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </span>
+            <input type="search" id="source-search" placeholder="Search sources" aria-label="Search sources">
+          </label>
+          <div class="search-status" id="search-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="index">
+      <div class="hero-left">
+        <p class="eyebrow">GLOBAL COOPERATION INDEX</p>
+        <h1 class="hero-title">How Close Are We To World Unity?</h1>
+        <p class="hero-subtitle">A transparent, data-driven index tracking cross-border collaboration, shared governance, and global integration (1950&ndash;2026).</p>
+
+        <div class="score-box">
+          <div class="score-main">
+            <span class="score-number" id="score-number">63.039448%</span>
+            <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span><span class="live-text">LIVE STREAM &bull; CALCULATED FROM WORLD BANK &amp; OPENALEX</span></div>
+          </div>
+          <p class="score-label-bold"><span id="score-label">High Functional Integration</span> (Score: <span id="score-inline">63.039448</span> / 100)</p>
+          <p class="score-meta">Estimated range: <span id="score-range">61.6% &ndash; 64.4%</span> &bull; Updated Daily &bull; 12 open indicators</p>
+          <div class="score-actions">
+            <a class="action-link" href="methodology.html">[&nearr; Read Full Methodology &amp; Data Sources]</a>
+            <a class="action-link" href="#" id="download-dataset-link">[&darr; Download Open Dataset (v2.4)]</a>
+          </div>
+          <details class="drivers-box" id="drivers-box">
+            <summary class="drivers-summary">How This Score Is Calculated &amp; What Moves It</summary>
+            <div class="drivers-body">
+              <div class="drivers-grid" id="drivers-grid"></div>
+              <div class="drivers-explain">
+                <p><strong>What pushes the score UP:</strong> rising international scientific co-authorship, ratified multilateral treaties, higher cross-border aid, and deeper trade integration.</p>
+                <p><strong>What pulls the score DOWN:</strong> trade contraction, declining aid disbursements, stalled treaty ratifications, or falling cross-border connectivity/collaboration.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="chart-card" id="chart-card">
+          <div class="chart-header chart-header-row">
+            <h2 class="chart-title">Global Cooperation Index (1950&ndash;2026)</h2>
+            <button type="button" class="btn-outline btn-small" id="compare-toggle" aria-pressed="false">Compare 1950 vs. 2026</button>
+          </div>
+          <div class="chart-wrap chart-interactive" id="chart-wrap">
+            <svg id="trend-chart" viewBox="0 0 640 360" role="img" aria-label="Line chart showing Global Cooperation Index rising from 1950 to 2026 based on computed World Bank and OpenAlex data, with confidence band and milestones."></svg>
+            <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+          </div>
+          <div class="compare-panel" id="compare-panel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section class="simulator" id="simulator" aria-labelledby="sim-title">
+      <div class="sim-header">
+        <div>
+          <p class="eyebrow">INTERACTIVE POLICY SIMULATOR</p>
+          <h2 class="section-heading sim-title" id="sim-title">Can You Push Global Integration Past 75%?</h2>
+          <p class="section-sub sim-sub">You start at the real 2026 baseline from live data with <strong>100 Diplomatic Capital</strong>. Make 5 policy choices. Each decision shifts the four pillar scores and your final index.</p>
+        </div>
+        <div class="sim-scorebox">
+          <p class="sim-score-label">Simulated Index</p>
+          <p class="sim-score-value" id="sim-score">63.0%</p>
+          <p class="sim-score-delta" id="sim-delta">vs. baseline 63.0%</p>
+        </div>
+      </div>
+      <div class="sim-status">
+        <div class="sim-capital"><span class="sim-capital-label">Diplomatic Capital</span><div class="sim-capital-track"><div class="sim-capital-fill" id="sim-capital-fill"></div></div><span class="sim-capital-num" id="sim-capital-num">100 / 100</span></div>
+        <div class="sim-round" id="sim-round">Round 1 of 5</div>
+      </div>
+      <div class="sim-pillars" id="sim-pillars"></div>
+      <div class="sim-card" id="sim-card">
+        <p class="sim-round-label" id="sim-round-label">Round 1</p>
+        <h3 class="sim-scenario-title" id="sim-scenario-title"></h3>
+        <p class="sim-scenario-desc" id="sim-scenario-desc"></p>
+        <div class="sim-options" id="sim-options"></div>
+      </div>
+      <div class="sim-result" id="sim-result" hidden></div>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-left" id="indicators">
+        <p class="eyebrow">CUSTOMIZE INDEX WEIGHTS</p>
+        <h2 class="section-heading">Customize Index Weights</h2>
+        <p class="section-sub">Adjust the weight of each dimension to recalculate the global index based on your view of unity.</p>
+
+        <div class="sliders" id="sliders">
+          <div class="slider-row" data-key="scientific">
+            <div class="slider-top">
+              <div class="slider-label">
+                <span class="dot dot-navy"></span>
+                <span class="slider-name">Scientific &amp; Technical Collaboration</span>
+                <span class="slider-pct" id="w-scientific">30%</span>
+              </div>
+            </div>
+            <p class="slider-desc">Joint research papers, shared space/health data, open-source tech</p>
+            <input type="range" min="0" max="100" value="30" class="range range-navy" id="range-scientific" aria-label="Scientific and Technical Collaboration weight">
+          </div>
+          <div class="slider-row" data-key="trade">
+            <div class="slider-top">
+              <div class="slider-label">
+                <span class="dot dot-green"></span>
+                <span class="slider-name">Trade, Infrastructure &amp; Shared Treaties</span>
+                <span class="slider-pct" id="w-trade">25%</span>
+              </div>
+            </div>
+            <p class="slider-desc">Cross-border trade agreements, global standards, postal &amp; telecom networks</p>
+            <input type="range" min="0" max="100" value="25" class="range range-green" id="range-trade" aria-label="Trade, Infrastructure and Shared Treaties weight">
+          </div>
+          <div class="slider-row" data-key="humanitarian">
+            <div class="slider-top">
+              <div class="slider-label">
+                <span class="dot dot-terracotta"></span>
+                <span class="slider-name">Humanitarian Aid &amp; Climate Agreements</span>
+                <span class="slider-pct" id="w-humanitarian">25%</span>
+              </div>
+            </div>
+            <p class="slider-desc">Disaster relief, climate targets, international health assistance</p>
+            <input type="range" min="0" max="100" value="25" class="range range-terracotta" id="range-humanitarian" aria-label="Humanitarian Aid and Climate Agreements weight">
+          </div>
+          <div class="slider-row" data-key="peacekeeping">
+            <div class="slider-top">
+              <div class="slider-label">
+                <span class="dot dot-steel"></span>
+                <span class="slider-name">Diplomatic Ties &amp; Multilateral Governance</span>
+                <span class="slider-pct" id="w-peacekeeping">20%</span>
+              </div>
+            </div>
+            <p class="slider-desc">UN participation, international treaty ratification, peace missions</p>
+            <input type="range" min="0" max="100" value="20" class="range range-steel" id="range-peacekeeping" aria-label="Diplomatic Ties and Multilateral Governance weight">
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn-text" id="reset-weights" type="button">&circlearrowleft; Reset to Baseline Weights</button>
+          <p class="custom-score">Your Custom Score: <strong id="custom-score">34.2%</strong> <span id="custom-note" class="custom-note">(Matches Baseline)</span></p>
+        </div>
+      </div>
+
+      <div class="workspace-divider" aria-hidden="true"></div>
+
+      <div class="workspace-right" id="ledger">
+        <p class="eyebrow">VERIFIED EVIDENCE LEDGER</p>
+        <div class="ledger-heading-row">
+          <div>
+            <h2 class="section-heading">Verified Evidence Ledger</h2>
+            <p class="section-sub">Recent cross-border milestones vetted against peer-reviewed and primary sources.</p>
+          </div>
+          <div class="ledger-tabs" role="tablist" aria-label="Ledger view">
+            <button type="button" class="ledger-tab is-active" data-view="verified" role="tab" aria-selected="true">Verified</button>
+            <button type="button" class="ledger-tab" data-view="pending" role="tab" aria-selected="false">Pending Review (<span id="pending-count">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="ledger" id="ledger-list">
+          <!-- Populated by script.js from /data/unity-data.json -->
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn-text" id="open-submit" type="button">+ Submit Primary Source or Treaty Document for Review</button>
+          <a class="view-all" href="#" id="view-all">View All 1,482 Historical Entries &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="methodology-section" id="methodology">
+      <details class="methodology-details">
+        <summary>Methodology &amp; Math</summary>
+        <div class="methodology-body">
+          <p>Each indicator is normalized to a 0&ndash;100 scale. The four dimensions are weighted (baseline: Scientific 30%, Trade/Infrastructure 25%, Humanitarian/Climate 25%, Diplomatic/Multilateral 20%) and combined linearly: <code>Score = &Sigma; (weight_i &times; normalized_i) / 100</code>. Indicator values are derived from primary public sources (OpenAlex international co-authorship, UN OCHA ReliefWeb coordination reports, UN Peace &amp; Security data, World Bank WITS). The displayed confidence range reflects source variance and coverage uncertainty. Historical points are baseline estimates anchored to documented milestones.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer" id="about">
+      <p>How Close Are We To World Unity? &middot; Global Cooperation Index &middot; <a href="methodology.html">Methodology</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="/data/unity-data.json" download>Download CSV</a></p>
+    </footer>
+  </main>
+
+  <div class="modal" id="archive-modal" hidden>
+    <div class="modal-backdrop" id="archive-backdrop"></div>
+    <div class="modal-card modal-card-archive" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+      <div class="archive-head">
+        <div>
+          <p class="eyebrow">EVIDENCE ARCHIVE</p>
+          <h3 id="archive-title" class="archive-title">Historical Evidence Archive</h3>
+          <p class="modal-sub">All verified ledger entries and your pending submissions, with primary-source links.</p>
+        </div>
+        <button type="button" class="btn-outline" id="archive-close">Close</button>
+      </div>
+      <div class="archive-controls">
+        <label class="archive-search">
+          <span>Search archive</span>
+          <input type="search" id="archive-search" placeholder="Headline, country, source, category">
+        </label>
+      </div>
+      <div class="archive-pills" id="archive-pills">
+        <button type="button" class="filter-pill is-active" data-cat="all">All</button>
+        <button type="button" class="filter-pill" data-cat="Scientific &amp; Technical Collaboration">Scientific Collaboration</button>
+        <button type="button" class="filter-pill" data-cat="Trade, Infrastructure &amp; Shared Treaties">Trade &amp; Treaties</button>
+        <button type="button" class="filter-pill" data-cat="Humanitarian Aid &amp; Climate Agreements">Humanitarian Aid</button>
+        <button type="button" class="filter-pill" data-cat="Diplomatic Ties &amp; Multilateral Governance">Diplomacy &amp; Governance</button>
+      </div>
+      <p class="archive-count" id="archive-count" aria-live="polite"></p>
+      <div class="archive-list" id="archive-list"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="submit-modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Submit Primary Source</h3>
+      <p class="modal-sub">Submit a milestone for editorial primary-source verification. Submissions are queued for review before appearing as verified evidence.</p>
+      <form id="submit-form" novalidate>
+        <label>Milestone Headline <span class="req">*</span>
+          <input name="title" required placeholder='e.g., "42 nations sign joint Arctic research accord"'>
+        </label>
+        <label>Primary Source URL <span class="req">*</span>
+          <input name="url" type="url" required placeholder="https://">
+          <span class="field-note">Please link directly to a peer-reviewed DOI, official treaty registry, government/UN portal, or established news outlet.</span>
+        </label>
+        <label>Pillar Category <span class="req">*</span>
+          <select name="category" required>
+            <option value="Scientific &amp; Technical Collaboration">Scientific &amp; Technical Collaboration</option>
+            <option value="Trade, Infrastructure &amp; Shared Treaties">Trade, Infrastructure &amp; Shared Treaties</option>
+            <option value="Humanitarian Aid &amp; Climate Agreements">Humanitarian Aid &amp; Climate Agreements</option>
+            <option value="Diplomatic Ties &amp; Multilateral Governance">Diplomatic Ties &amp; Multilateral Governance</option>
+          </select>
+        </label>
+        <label>Participating Countries / Regions
+          <input name="countries" placeholder='e.g., "Japan, Germany, Brazil"'>
+        </label>
+        <label>Contributor Name or Affiliation (Optional)
+          <input name="contributor" placeholder='e.g., "Dr. A. Patel, University of Leeds" or "Anonymous Reader"'>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancel-submit">Cancel</button>
+          <button type="submit" class="btn-solid">Submit for Review</button>
+        </div>
+        <p class="modal-note" id="submit-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script><div class="footer-ad" aria-label="Advertisement">
+    <div>
+      <script type="text/javascript">
+        aclib.runBanner({
+          zoneId: '12615246',
+        });
+      </script>
+    </div>
+  </div>
+
+  <script type=""text/javascript"">
+    aclib.runVideoSlider({
+      zoneId: '12615262',
+    });
+  </script>
+</body>
+</html>
+

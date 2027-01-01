@@ -1,0 +1,4 @@
+﻿# ads.txt for howclosearewetoworldunity.com
+# Paste your Adcash / Google AdSense ads.txt lines here.
+# Example (replace with your real authorized seller lines):
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
